@@ -14,34 +14,34 @@ El sistema está diseñado siguiendo los **Principios SOLID** y está impulsado 
 
 ```mermaid
 graph TD
-    User([Usuario]) -->|Selecciona Pokémon| UI[Gradio Web UI]
-    UI -->|Inicia Batalla| Orchestrator[Battle Orchestrator]
+    User(["Usuario"]) -->|"Selecciona Pokémon"| UI["Gradio Web UI"]
+    UI -->|"Inicia Batalla"| Orchestrator["Battle Orchestrator"]
     
     subgraph "Multi-Agent System (AutoGen)"
-        Orchestrator -->|Inicia Grupo de Chat| GroupChat((Group Chat Manager))
-        GroupChat <--> Jugador[Agent: Entrenador Jugador]
-        GroupChat <--> Rival[Agent: Entrenador Rival]
-        GroupChat <--> Arbitro[Agent: Árbitro]
+        Orchestrator -->|"Inicia Grupo de Chat"| GroupChat(("Group Chat Manager"))
+        GroupChat <--> Jugador["Agent: Entrenador Jugador"]
+        GroupChat <--> Rival["Agent: Entrenador Rival"]
+        GroupChat <--> Arbitro["Agent: Árbitro"]
         
-        Arbitro -->|Solicita Stats (Tool)| ToolExecutor[PokedexToolExecutor]
+        Arbitro -->|"Solicita Stats (Tool)"| ToolExecutor["PokedexToolExecutor"]
     end
     
     subgraph "RAG System (LlamaIndex)"
-        ToolExecutor -->|Llama| PokedexEngine[Pokedex Engine]
-        PokedexEngine -->|Vector Search| VDB[(Vector Index)]
-        CSV[pokemon.csv] -->|Indexación| VDB
+        ToolExecutor -->|"Llama"| PokedexEngine["Pokedex Engine"]
+        PokedexEngine -->|"Vector Search"| VDB[("Vector Index")]
+        CSV["pokemon.csv"] -->|"Indexación"| VDB
     end
 
     subgraph "LLM (Ollama)"
-        Ollama((Ollama Local LLM))
+        Ollama(("Ollama Local LLM"))
         Jugador -.-> Ollama
         Rival -.-> Ollama
         Arbitro -.-> Ollama
         PokedexEngine -.-> Ollama
     end
 
-    Arbitro -->|Emite Veredicto| GroupChat
-    GroupChat -->|Devuelve Narrativa| Orchestrator
+    Arbitro -->|"Emite Veredicto"| GroupChat
+    GroupChat -->|"Devuelve Narrativa"| Orchestrator
     Orchestrator --> UI
 ```
 
